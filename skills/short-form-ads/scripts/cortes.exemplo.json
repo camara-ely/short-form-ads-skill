@@ -1,0 +1,16 @@
+{
+  "video": "V1_exemplo_r3.mp4",
+  "clips": [
+    {"inicio": 0.0, "fim": 2.6, "tipo": "aroll", "take": "podcast", "fonte": "brutos/podcast.mp4", "entrada": 1834.2},
+    {"inicio": 2.6, "fim": 3.8, "tipo": "broll", "fonte": "brutos/broll_01.mp4", "entrada": 4.0},
+    {"inicio": 3.8, "fim": 7.1, "tipo": "aroll", "take": "take_01", "fonte": "brutos/take_01.mp4", "entrada": 0.2},
+    {"inicio": 7.1, "fim": 8.0, "tipo": "cartela", "texto": "Loud."},
+    {"inicio": 20.0, "fim": 21.6, "tipo": "broll", "fonte": "brutos/produto_ligado.mp4", "entrada": 3.0, "som_aparelho": true},
+    {"inicio": 40.0, "fim": 42.5, "tipo": "final", "texto": "logo + site"}
+  ],
+  "audio": [
+    {"inicio": 0.0, "fim": 2.6, "fonte": "brutos/podcast.mp4", "entrada": 1834.2},
+    {"inicio": 2.6, "fim": 20.0, "fonte": "brutos/take_01.mp4", "entrada": 0.2}
+  ],
+  "musica": null
+}
