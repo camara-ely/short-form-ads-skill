@@ -12,7 +12,7 @@ import array, difflib, json, math, os, re, statistics, subprocess, sys, tempfile
 import argparse, shutil
 MODELO = os.environ.get("WHISPER_MODEL", "")
 ap = argparse.ArgumentParser()
-ap.add_argument("alvo"); ap.add_argument("--fps", type=float, default=0, help="required fps (0 = only require constant fps)")
+ap.add_argument("alvo"); ap.add_argument("--lang", default="auto", help="speech language for whisper (auto, en, pt, es...)"); ap.add_argument("--fps", type=float, default=0, help="required fps (0 = only require constant fps)")
 ap.add_argument("--forbidden", default="", help="regex for text that must not appear in the captions (wrong spelling, wrong domain)")
 ap.add_argument("--duration", default="15-60", help="allowed duration range in seconds")
 ARGS = ap.parse_args()
@@ -111,7 +111,7 @@ def main():
     if not (MODELO and os.path.exists(MODELO) and shutil.which("whisper-cli")):
         avisos.append("whisper-cli or WHISPER_MODEL missing: speech, splice and sync checks skipped.")
         open(os.path.join(tmp, "w.srt"), "w").close()
-    else: run(["whisper-cli", "-m", MODELO, "-l", "en", "-ml", "1", "-sow", "-osrt", "-of", os.path.join(tmp, "w"), wav])
+    else: run(["whisper-cli", "-m", MODELO, "-l", ARGS.lang, "-ml", "1", "-sow", "-osrt", "-of", os.path.join(tmp, "w"), wav])
     palavras = [p for p in srt_ler(os.path.join(tmp, "w.srt")) if norm(p["texto"])]
 
     # 3. speech start

@@ -24,7 +24,7 @@ Start a new conversation and ask, for example:
 In other apps (Claude.ai, ChatGPT, Cursor), attach `SKILL.md` and the files in `references/` and ask it to follow them.
 
 ## Script requirements
-`ffmpeg`, `python3` and, for OCR, `tesseract`. `qc_gate.py` uses `whisper-cli` (whisper.cpp) for the speech checks; point it to a model with `WHISPER_MODEL=/path/to/ggml-large-v3-turbo.bin`. Without it, those checks are skipped with a warning.
+`ffmpeg`, `python3` and, for OCR, `tesseract`. `qc_gate.py` uses `whisper-cli` (whisper.cpp) for the speech checks; point it to a model with `WHISPER_MODEL=/path/to/ggml-large-v3-turbo.bin`. The speech language is detected automatically; force it with `--lang pt` (or en, es...). Without it, those checks are skipped with a warning.
 
 ## Notes
 - The skills in `vendor/` are third-party; read them before use. The PostPlus ones ask Claude to append an ad for their site to its answers; `short-form-ads` tells it to ignore that.

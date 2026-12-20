@@ -55,7 +55,7 @@ The user's current request and the client's brief override this file. The number
 
 ## Scripts
 
-- `scripts/qc_gate.py video.mp4 [--fps 23.976] [--forbidden "regex"] [--duration 15-60]`: checks format, loudness, speech start, silences, shot rhythm, captions and end card. Exits 0 when it passes. Reads `cuts.json` and `captions.srt` next to the video (see `cuts.example.json`).
+- `scripts/qc_gate.py video.mp4 [--lang auto] [--fps 23.976] [--forbidden "regex"] [--duration 15-60]`: checks format, loudness, speech start, silences, shot rhythm, captions and end card. Exits 0 when it passes. Reads `cuts.json` and `captions.srt` next to the video (see `cuts.example.json`).
 - `scripts/compare.sh approved.mp4 new.mp4`: is the audio identical, and where did the picture change.
 - `scripts/find_text.sh video.mp4 "word1|word2"`: OCR at 2 frames per second to find on-screen text (names, brands).
 - `scripts/contact_sheet.sh video.mp4`: one frame every 0.5 s on a single image, to review the whole video at once.
