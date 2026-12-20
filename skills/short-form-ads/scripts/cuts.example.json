@@ -1,5 +1,5 @@
 {
-  "video": "V1_exemplo_r3.mp4",
+  "video": "V1_example_r3.mp4",
   "clips": [
     {"inicio": 0.0, "fim": 2.6, "tipo": "aroll", "take": "podcast", "fonte": "brutos/podcast.mp4", "entrada": 1834.2},
     {"inicio": 2.6, "fim": 3.8, "tipo": "broll", "fonte": "brutos/broll_01.mp4", "entrada": 4.0},

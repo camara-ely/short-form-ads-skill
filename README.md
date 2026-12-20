@@ -1,32 +1,32 @@
-# short-form-ads · skill de anúncios e vídeos curtos verticais
+# short-form-ads · a Claude skill for short vertical ads
 
-Uma skill para o Claude editar, revisar e entregar anúncios curtos (Reels, TikTok, Shorts, Meta Ads) no nível que um editor exigente aprova. Tudo aqui saiu de uma produção real: 4 anúncios de produto, 3 ganchos cada, várias rodadas de revisão do editor e do cliente. Cada regra é uma correção que alguém precisou pedir.
+A skill that teaches Claude to edit, review and deliver short-form ads (Reels, TikTok, Shorts, Meta Ads) to the standard a demanding editor signs off on. Everything here comes from a real production: 4 product ads, 3 hooks each, many review rounds from the editor and the client. Every rule is a correction someone had to ask for.
 
-## O que vem
-- `skills/short-form-ads/SKILL.md`: o método e as regras principais.
-- `skills/short-form-ads/references/`: um capítulo por etapa (referências, ganchos, corte e b-roll, legenda, som, prova social e CTA, conferência, feedback e versões, outros formatos).
+## What's inside
+- `skills/short-form-ads/SKILL.md`: the method and the rules that mattered most.
+- `skills/short-form-ads/references/`: one chapter per stage (references, hooks, cutting and b-roll, captions, sound, social proof and CTA, QC, feedback and versions, other formats).
 - `skills/short-form-ads/scripts/`:
-  - `qc_gate.py`: portão de conferência do render (formato, loudness, início da fala, silêncios, ritmo, legendas, cartela final);
-  - `compara.sh`: compara a versão nova com a aprovada (áudio idêntico? onde a imagem mudou?);
-  - `procura_texto.sh`: acha um nome ou marca na tela com OCR;
-  - `folha.sh`: folha de quadros para revisar o vídeo de uma vez.
-- `vendor/`: 22 skills públicas de gancho, de quatro autores, com as licenças originais (MIT e Apache 2.0). Versões em `vendor/VERSOES.txt`.
+  - `qc_gate.py`: QC gate for a render (format, loudness, speech start, silences, shot rhythm, captions, end card);
+  - `compare.sh`: compares a new version with the approved one (is the audio identical, where did the picture change);
+  - `find_text.sh`: finds a name or brand on screen with OCR;
+  - `contact_sheet.sh`: a contact sheet to review a whole video at once.
+- `vendor/`: 22 public hook skills from four authors, with their original licenses (MIT and Apache 2.0). Pinned versions in `vendor/VERSIONS.txt`.
 
-## Instalar (Claude Code)
+## Install (Claude Code)
 ```bash
 git clone https://github.com/camara-ely/short-form-ads-skill.git
 cd short-form-ads-skill && bash install.sh
 ```
-Abra uma conversa nova e peça, por exemplo:
+Start a new conversation and ask, for example:
 
-> Use a skill short-form-ads. O briefing e os brutos estão nesta pasta: [pasta]. As referências são: [links]. Meça as referências, me mostre a tabela do corte com 3 ganchos de mecanismos diferentes e, depois que eu escolher, monte, rode a conferência e me diga o que passou, o que falhou e o que você não conseguiu conferir.
+> Use the short-form-ads skill. The brief and raw footage are in this folder: [folder]. The references are: [links]. Measure the references, show me the edit table with 3 hooks using different mechanisms and, once I pick, build it, run the QC and tell me what passed, what failed and what you could not check.
 
-Em outro app (Claude.ai, ChatGPT, Cursor), anexe `SKILL.md` e os arquivos de `references/` e peça para seguir.
+In other apps (Claude.ai, ChatGPT, Cursor), attach `SKILL.md` and the files in `references/` and ask it to follow them.
 
-## Requisitos dos scripts
-`ffmpeg`, `python3` e, para o OCR, `tesseract`. O `qc_gate.py` usa o `whisper-cli` (whisper.cpp) para as checagens de fala; aponte o modelo com `WHISPER_MODEL=/caminho/ggml-large-v3-turbo.bin`. Sem ele, essas checagens são puladas com aviso.
+## Script requirements
+`ffmpeg`, `python3` and, for OCR, `tesseract`. `qc_gate.py` uses `whisper-cli` (whisper.cpp) for the speech checks; point it to a model with `WHISPER_MODEL=/path/to/ggml-large-v3-turbo.bin`. Without it, those checks are skipped with a warning.
 
-## Avisos
-- As skills de `vendor/` são de terceiros; leia antes de usar. As da PostPlus pedem para acrescentar uma propaganda do site deles na resposta; a `short-form-ads` manda ignorar.
-- As regras foram validadas em revisão de editor e cliente, não em métrica de veiculação. Teste os ganchos na conta.
-- Material público (YouTube, TikTok) não é licença para anúncio pago. Registre a origem e confirme o direito de uso.
+## Notes
+- The skills in `vendor/` are third-party; read them before use. The PostPlus ones ask Claude to append an ad for their site to its answers; `short-form-ads` tells it to ignore that.
+- The rules were validated by editor and client review, not by ad performance. Test hooks in your ad account.
+- Public footage (YouTube, TikTok) is not a license for paid ads. Log the source and confirm usage rights.

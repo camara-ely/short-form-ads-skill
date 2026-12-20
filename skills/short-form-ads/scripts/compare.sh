@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Compara uma versão nova com a aprovada: áudio idêntico? em que trechos a imagem mudou?
-# Uso: compara.sh aprovado.mp4 novo.mp4 [limite_psnr=38]
+# Compares a new version with the approved one: is the audio identical? In which segments did the image change?
+# Usage: compare.sh approved.mp4 new.mp4 [psnr_threshold=38]
 set -euo pipefail
 A="$1"; B="$2"; LIM="${3:-38}"; T=$(mktemp -d)
 a=$(ffmpeg -v error -i "$A" -map 0:a -c copy -f md5 -); b=$(ffmpeg -v error -i "$B" -map 0:a -c copy -f md5 -)
-[ "$a" = "$b" ] && echo "áudio: idêntico" || echo "áudio: DIFERENTE"
+[ "$a" = "$b" ] && echo "audio: identical" || echo "audio: DIFFERENT"
 fps=$(ffprobe -v error -select_streams v -show_entries stream=r_frame_rate -of csv=p=0 "$A")
-echo "quadros: $(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$A") / $(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$B")"
+echo "frames: $(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$A") / $(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$B")"
 ffmpeg -v error -i "$A" -i "$B" -lavfi "[0:v][1:v]psnr=stats_file=$T/p.log" -f null -
 python3 - "$T/p.log" "$fps" "$LIM" <<'P'
 import re,sys
@@ -16,6 +16,6 @@ r=[]
 for n in bad:
     if r and n-r[-1][1]<=2: r[-1][1]=n
     else: r.append([n,n])
-print('imagem: igual' if not r else 'imagem mudou em: '+', '.join(f'{a/f:.2f}–{(b+1)/f:.2f} s' for a,b in r))
+print('image: identical' if not r else 'image changed at: '+', '.join(f'{a/f:.2f}–{(b+1)/f:.2f} s' for a,b in r))
 P
 rm -rf "$T"

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Procura texto na tela (nomes, marcas) com OCR a 2 quadros por segundo, no vídeo inteiro.
-# Uso: procura_texto.sh video.mp4 "nome|marca"
-# Usa o tesseract. Confira o gancho no olho: OCR pode não ler texto em caixa colorida.
+# Looks for on-screen text (names, brands) with OCR at 2 frames per second, across the whole video.
+# Usage: find_text.sh video.mp4 "name|brand"
+# Uses tesseract. Check the hook by eye: OCR may not read text on a colored box.
 set -euo pipefail
 V="$1"; P="$2"; T=$(mktemp -d)
-command -v tesseract >/dev/null || { echo "instale o tesseract (brew install tesseract)"; exit 2; }
+command -v tesseract >/dev/null || { echo "install tesseract (brew install tesseract)"; exit 2; }
 ffmpeg -v error -i "$V" -vf fps=2 "$T/%04d.png"
 n=0; for f in "$T"/*.png; do
   k=$(basename "$f" .png); t=$(python3 -c "print((int(\"$k\")-1)/2)")
@@ -13,4 +13,4 @@ n=0; for f in "$T"/*.png; do
   m=$(printf '%s' "$txt" | grep -oiE "[^ ]* ?[^ ]* ?($P)[^ ]* ?[^ ]*" | head -1 || true)
   if [ -n "$m" ]; then echo "$t s: $m"; n=$((n+1)); fi
 done
-echo "quadros lidos: $(ls "$T"/*.png | grep -vc g.png) · com o texto: $n"; rm -rf "$T"
+echo "frames read: $(ls "$T"/*.png | grep -vc g.png) · with the text: $n"; rm -rf "$T"
